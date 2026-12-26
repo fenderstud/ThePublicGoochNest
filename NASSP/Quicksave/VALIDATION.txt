@@ -1,0 +1,90 @@
+QUICKSAVE UPGRADE + ARCHIVING v1.0.0-rc2
+26 December 2026 | Windows | Project Apollo – NASSP only
+
+Release status
+Candidate for prerelease testing. The checks below distinguish Launchpad loading,
+installer checks, offline callbacks and real scenario parsing. No claim is made
+about every fork of Orbiter or about transferring saves between NASSP builds.
+
+Launchpad | PASS
+The distribution DLL loaded and registered Archive NASSP Quicksaves in Extras.
+Each disposable Launchpad exited normally after the check. Tests ran serially.
+
+  Orbiter x64, 16 April 2026              API 260416
+  Orbiter 2024 x86, 31 December 2024      API 241231
+  Orbiter Beta r90 x86, 14 September 2019 API 190914
+
+No flight was started. The isolated roots contained NASSP spacecraft files for
+detection. A 32-bit 2024 host passing this test does not establish a compatible
+NASSP flight build for it. The 2019 host needed its own Exit control. A generic
+window-close request also failed to close a control copy without the add-on.
+
+Scenario corpus | PASS
+The same files ran through all three parser builds. Counts are per parser.
+Each row used 120 distributed scenarios. All 102 scenarios outside each
+distribution's Broken Scenarios directory were recognized. Another 15 in that
+directory had a recognizable NASSP focus and clock. Three lacked the required
+data and were skipped. Recognition says nothing about a scenario's flyability.
+
+  NASSP 8 Beta 2675                                 117 recognized, 3 skipped
+  NASSP 8 RC 2676                                   117 recognized, 3 skipped
+  NASSP 9 Folgers Alpha 281                         117 recognized, 3 skipped
+  NASSP 9 Folgers Alpha 482                         117 recognized, 3 skipped
+  NASSP 9 Folgers J-Mission Alpha 368                117 recognized, 3 skipped
+  NASSP 9 Folgers J-Mission Alpha 481                117 recognized, 3 skipped
+  NASSP 9 Orbiter 2024 build 370                     117 recognized, 3 skipped
+  NASSP 9 Orbiter 2024 build 483                     117 recognized, 3 skipped
+  NASSP 9 Animation Testing 457                      117 recognized, 3 skipped
+  Stock Orbiter 2024 examples, two distributions       0 recognized, 338 skipped
+
+All 1,053 recognized cases retained the bytes from BEGIN_ENVIRONMENT onward
+after in-memory decoration and retained the same focus. The corpus contains
+repeated scenarios across releases. 1,418 inputs do not mean 1,418 unique missions.
+
+Additional read-only checks | PASS
+The x64 reader recognized 181 local quicksave files including subdirectories
+and 93 archive files. These included an EVA focus with an explicit CSM link.
+The production archive command never descends into subdirectories. A docked
+Apollo 9 sample produced separate CSM and LM checklist details. A later save
+correctly had an active CSM checklist and no active LM checklist. The local
+files and checklists are excluded from this distribution.
+
+Build and file handling | PASS
+Rebuilt all three active DLLs from the included source with the matching SDKs
+and MSVC 14.44. SHA-256 digests matched. Tested native callback behavior using
+an offline adapter, actual Windows timers, file handles and synthetic saves.
+
+  * Signed MET, rollover, escaping, focus changes, sequential and paused saves.
+  * Non-NASSP runtime focus and a foreign file carrying a matching save ID.
+  * Duplicate identical and conflicting focus sections, incomplete records,
+    explicit CSM and LM EVA links, conflicting parents and mission mismatch.
+  * Locked writer, failed metadata creation, pending operation, unrelated
+    directories, exit save, read-only files and hard links (x64).
+  * Newest eligible save retained across missions even with a newer unrelated
+    or incomplete file, ties, repeat-day archive batches, exact scenario and
+    preview-reference preservation, and local relative ScenarioDir.
+  * Preview suppression checked through the offline adapter. No live MFD or
+    generic cockpit imagery was captured.
+
+Installer | PASS, 20 isolated file and executable checks
+Tested normal and server PE interfaces, matching spacecraft modules, verified
+copies, reinstallation, backup of the previous plugin and RC1 upgrade.
+Rejection cases include stock Orbiter, architecture mismatch, unsafe scenario
+path, duplicate add-on, unknown existing plugin, missing required Orbiter API,
+missing C++ runtime function and damaged payload. Tests kept configuration,
+current state and existing archives intact.
+Five existing NASSP profiles passed a separate read-only preflight. An unrelated
+Shuttle installation was refused. No live installation was changed.
+
+Before promoting to a stable release
+1. Use a disposable NASSP mission with a spacecraft panel or virtual cockpit.
+2. Save twice using Ctrl+S and the normal Save control where available. Wait
+   for each dated file. Verify the focus, MET and procedure against NASSP.
+3. Return to Launchpad and inspect the local preview. Expect text only on r90.
+4. With a newer non-NASSP save also in Quicksave, use Extras > Archive NASSP
+   Quicksaves. Check that it and the newest NASSP save both remain.
+5. Open the older file from Archives and check vessel, time and checklist
+   against the saved point. Repeat on each host family being advertised.
+
+Actual in-flight native save, rendered preview, manual archive and reload of
+this exact candidate remain open. No earlier cockpit run is counted as RC2.

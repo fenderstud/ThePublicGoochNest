@@ -1,0 +1,31 @@
+QUICKSAVE UPGRADE + ARCHIVING
+GoochNest · A community add-on for Project Apollo – NASSP
+
+Thank you to Martin Schweiger and everyone who built and maintained Orbiter’s
+original scenario, save and quicksave systems. Orbiter writes the flight state.
+GoochNest adds NASSP-specific names, checklist details, local previews on
+supported hosts and a Launchpad command that files older saves by mission.
+
+Thank you to the Project Apollo – NASSP contributors for the mission clock,
+spacecraft and checklist data. Thanks to Martha Gooch for project direction
+and flight feedback, and to A. Balint for testing GoochNest add-ons.
+
+AI assistance was used to write and review code, tests and documentation.
+
+Copyright (c) 2026 Save Flight and Quicksave Upgrade + Archiving contributors.
+This add-on is distributed under GPL-2.0-or-later, without warranty. See COPYING.txt.
+Keep the corresponding source and license notices with redistributed binaries.
+
+BasicExcel is copyright 2004–2008 Yap Chun Wei, with Project Apollo – NASSP
+modifications. Its original GPL-2.0-or-later notices and source are included in
+Source/third_party/BasicExcel.
+https://github.com/orbiternassp/NASSP
+
+Orbiter is by Martin Schweiger and contributors. The modern Orbiter license is
+included in Source/third_party/Orbiter-MIT-LICENSE.txt. Use the matching Orbiter
+SDK for each host. Neither the simulator nor the NASSP vessels, missions,
+checklist workbooks or any personal save data are included.
+
+This is an independent GoochNest project. The Orbiter and NASSP teams do not
+provide support for this add-on.
+
