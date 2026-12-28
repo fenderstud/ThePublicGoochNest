@@ -1,0 +1,10 @@
+XRSound 2.0 SDK, used by the V8 edition
+
+// ==============================================================
+// XRSound.h : Defines the XRSound 2.0 public API.
+// 
+// Copyright 2017-2020 Douglas Beachy
+// All rights reserved.
+//
+// This software is FREEWARE and may not be sold!
+// ==============================================================

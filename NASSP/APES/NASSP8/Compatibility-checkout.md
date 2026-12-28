@@ -1,0 +1,12 @@
+# APES v1.3.3 · Cockpit checkout
+
+Start Orbiter 2016 Beta r90 with Orbiter_ng.exe and D3D9Client and a copy of your normal NASSP CSM orbital save. Enter the spacecraft virtual cockpit. Keep focus on the CSM and stay at 1×. This check writes real photos and movies to your APES rolls.
+
+1. **Inspect the windows.** Stow the COAS and open the shades. Look for a continuous black C on the orange lower rim of Windows 2 and 4. The four-screw block stays on the rim when B3 is closed.
+2. **Fit the Maurer.** Use the left B3 latch. Left-drag the plain case, then right-click the case to reset. Set MODE to 12 fps and right-click MODE for 1/250 s. Left-click the barrel twice from f/8 to reach f/5.6. Select Window 2 by clicking the glass. Check that the lower shoe meets the block and the red release is accessible. Verify f/5.6 carried over. Right-click the barrel twice to return to f/8. Try Shift with both mouse buttons on MODE. Confirm the rate and shutter stay put. Swap the 18 and 75 mm lenses at the front rim. Confirm an unobstructed forward view.
+3. **Record.** Power Panel 15 for Window 2. Use the red release twice to start and finish a five-second take. Play the MP4. Click the case, then Window 4. Use Panel 16 there and repeat. Return the camera to B3 and check both rails remain.
+4. **Check stills.** With utility switches off, use the right B3 latch. Check that the camera floats side-on in front of you. Adjust the f-stop and swap the lens before clicking Window 1 directly. Return the camera and repeat from another seat using B3 on the MFD. Check 2 through 5 from the nearest seat. The single Hasselblad should sit close to the glass without a support arm. On each lens, left-click the aperture and shutter rings separately, then right-click to reverse each change. Check the index and the displayed settings. Swap lenses at the front lip. Take a PNG with the hand release, check its filename and roll, then return the camera.
+5. **Check other stations.** Windows 1, 3 and 5 use the handheld Maurer. Check the grip and direct view. For the sextant follow the [optics instructions](README.md#through-the-sextant).
+6. **Check S065.** Clear Window 3, power Panel 15, retrieve the array at A10 and follow the [S065 sequence](README.md#s065-at-window-3). Confirm the dry cycle consumes no film. Finish the loaded checks before trying a timed run.
+
+If a station fails, record the NASSP version, Orbiter build, CSM class, window, lens and exact action. Check Orbiter.log for APES messages. Report geometry, camera feed and power issues separately.
